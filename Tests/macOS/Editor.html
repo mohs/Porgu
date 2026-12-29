@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Porgu loading</title>
+<textarea id="plain">old</textarea>
+<div contenteditable="true" role="textbox" id="chat" dir="auto">old</div>
+<input id="password" type="password" autocomplete="off">
+<script>
+const plain = document.getElementById('plain');
+const chat = document.getElementById('chat');
+function select(field) {
+  field.focus();
+  if (field !== chat) field.select();
+  else getSelection().selectAllChildren(field);
+  document.title = 'Porgu ready ' + field.id;
+}
+let count = 0;
+document.addEventListener('input', event => {
+  const first = ++count === 1;
+  const field = first ? plain : chat;
+  const value = first ? plain.value : chat.textContent;
+  if (count > 2 || event.target !== field || event.inputType !== 'insertFromPaste' ||
+      value !== (first ? 'Hello from Porgu' : 'سلام، من می‌روم.')) {
+    document.title = 'Porgu unexpected edit';
+    return;
+  }
+  if (first) setTimeout(() => select(chat), 300);
+  else setTimeout(() => select(document.getElementById('password')), 300);
+});
+window.addEventListener('load', () => select(plain));
+</script>

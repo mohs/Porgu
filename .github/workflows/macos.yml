@@ -1,0 +1,42 @@
+name: Build Porgu for macOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/macos.yml
+      - 'Scripts/package-release.sh'
+      - 'Build Porgu.command'
+      - 'Sources/**'
+      - 'Resources/Info.plist'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Test and package for Apple Silicon
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Confirm Apple Silicon toolchain
+        run: |
+          test "$(uname -m)" = arm64
+          xcodebuild -version
+          xcrun swiftc --version
+      - name: Test, build, and verify the archived app
+        run: /bin/bash Scripts/package-release.sh
+      - name: Save release candidate
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Porgu-macOS-arm64
+          path: |
+            dist/Porgu-*-macOS-arm64.zip
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

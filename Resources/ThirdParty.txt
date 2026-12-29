@@ -1,0 +1,18 @@
+Porgu uses the TinyASR recognition and TinyLID language identification engines.
+Source https://github.com/dkaraush/tinyasr
+Revision 8bdecc4d2bdd3eb53f3c7961372f8b102ea86dd0
+License GNU GPL v3 or later, with the upstream app store permission.
+The archive includes the unmodified library sources and headers in Vendor/tinyasr.
+See LICENSE and LICENSE-EXCEPTION.md in the app's Licenses directory.
+
+Quantized recognition models and language identification weights
+https://huggingface.co/TelegramMessenger/TinyASR
+Revision fd84d0d9d53869464859e521b7e783ddae89f056
+Models/fa.tzf.gz, Models/en-ru-uk.tzf.gz, Models/tinylid.bin.gz
+License GNU GPL v3 with the upstream app store permission.
+TinyASR credits the ESPnet YODAS v3 dataset (CC BY 3.0).
+https://huggingface.co/datasets/espnet/yodas3
+
+Silero VAD by the Silero Team, MIT. See Silero-License.txt.
+https://github.com/snakers4/silero-vad
+Models/silero_vad.onnx.gz matches the TelegramMessenger/TinyASR copy.

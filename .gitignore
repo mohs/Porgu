@@ -1,0 +1,15 @@
+.build/
+dist/
+.DS_Store
+Vendor/tinyasr/target/
+*.xcuserstate
+DerivedData/
+xcuserdata/
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+*.keychain-db

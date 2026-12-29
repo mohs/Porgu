@@ -1,0 +1,31 @@
+name: Check Zed text insertion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Zed in a disposable profile
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 2 -o Zed.dmg https://github.com/zed-industries/zed/releases/download/v1.33.0/Zed-aarch64.dmg
+          echo '5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938  Zed.dmg' | shasum -a 256 -c -
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/zed-mount" Zed.dmg
+          ditto zed-mount/Zed.app Zed.app
+          hdiutil detach "$RUNNER_TEMP/zed-mount"
+          mkdir -p "$HOME/.config/zed"
+          echo '{"auto_update":false,"telemetry":{"metrics":false,"diagnostics":false}}' > "$HOME/.config/zed/settings.json"
+          echo 'Porgu test fixture' > sample.txt
+      - name: Test an untitled editor with the production insertion code
+        run: |
+          swiftc -swift-version 5 -parse-as-library -import-objc-header Sources/Bridge.h \
+              Sources/Recognition.swift Sources/InsertionPolicy.swift Sources/TextInsertion.swift \
+              Tests/macOS/ZedEditor.swift Vendor/arm64/libtinyasr.a -o "$RUNNER_TEMP/check-zed"
+          "$RUNNER_TEMP/check-zed"

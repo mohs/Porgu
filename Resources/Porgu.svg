@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title">
+ <title id="title">Porgu — a waveform inside the Persian letter پ</title>
+ <defs>
+  <linearGradient id="bg" x1=".18" y1="0" x2=".78" y2="1">
+   <stop stop-color="#9583ff"/><stop offset=".46" stop-color="#6e54ed"/><stop offset="1" stop-color="#432db6"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+   <stop stop-color="#ffffff"/><stop offset="1" stop-color="#eeebff"/>
+  </linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+   <feGaussianBlur stdDeviation="15"/>
+  </filter>
+  <path id="tile" d="M512 96 C702 96 788 96 859 166 C928 235 928 313 928 512 C928 711 928 789 859 858 C788 928 702 928 512 928 C322 928 236 928 165 858 C96 789 96 711 96 512 C96 313 96 235 165 166 C236 96 322 96 512 96 Z"/>
+  <path id="bubble" d="M232 472 C232 333 344 233 517 233 C684 233 792 333 792 472 C792 612 683 712 517 712 H484 L348 804 Q321 822 321 788 V646 Q232 584 232 472 Z"/>
+ </defs>
+ <use href="#tile" transform="translate(0 15)" fill="#161337" opacity=".35" filter="url(#shadow)"/>
+ <use href="#tile" fill="url(#bg)" stroke="#ada0ff" stroke-width="3"/>
+ <use href="#bubble" transform="translate(0 15)" fill="#26167d" opacity=".3" filter="url(#shadow)"/>
+ <use href="#bubble" fill="url(#paper)"/>
+ <g fill="none" stroke="#532bc9" stroke-linecap="round">
+  <path d="M350 409 V442 Q350 507 415 507 H609 Q674 507 674 442 V409" stroke-width="64"/>
+  <path d="M442 378 V421 M512 322 V433 M582 378 V421" stroke-width="46"/>
+ </g>
+ <g fill="#00a58f">
+  <circle cx="473" cy="584" r="26"/>
+  <circle cx="551" cy="584" r="26"/>
+  <circle cx="512" cy="641" r="26"/>
+ </g>
+</svg>

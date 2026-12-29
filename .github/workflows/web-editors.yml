@@ -1,0 +1,32 @@
+name: Check browser and native text insertion
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare a disposable Electron host
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 2 -o electron.zip https://github.com/electron/electron/releases/download/v45.8.2/electron-v45.8.2-darwin-arm64.zip
+          echo '4b70082b29acbb746d1a0d4f20290ca7f988f2c07a29a2082b2b3b88bac79b1e  electron.zip' | shasum -a 256 -c -
+          ditto -x -k electron.zip electron
+      - name: Check two isolated apps with the production insertion code
+        run: |
+          swiftc -swift-version 5 -parse-as-library -import-objc-header Sources/Bridge.h \
+              Sources/Recognition.swift Sources/InsertionPolicy.swift Sources/TextInsertion.swift \
+              Tests/macOS/ExternalEditors.swift Vendor/arm64/libtinyasr.a -o "$RUNNER_TEMP/check-web"
+          "$RUNNER_TEMP/check-web"
+      - name: Verify TextEdit and Terminal with the same insertion code
+        run: |
+          swiftc -swift-version 5 -parse-as-library -import-objc-header Sources/Bridge.h \
+              Sources/Recognition.swift Sources/InsertionPolicy.swift Sources/TextInsertion.swift \
+              Tests/macOS/NativeEditors.swift Vendor/arm64/libtinyasr.a -o "$RUNNER_TEMP/check-native"
+          "$RUNNER_TEMP/check-native"
